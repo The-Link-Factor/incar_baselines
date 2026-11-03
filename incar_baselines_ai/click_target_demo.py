@@ -70,9 +70,10 @@ class ClickTargetDemoPolicy(BasePolicy):
         self._preview_running = False
 
     def build_ui(self, ui: UIContext) -> None:
+        print("Building UI!")
         panel = ui.panel("Dynamic UI Demo", width=480, height=460)
         self.status = panel.text("Press play, then click a target in the image", style="muted")
-        self.view = panel.image(max_fps=self.config.preview_fps)
+        self.view = panel.image(on_click=self._set_target, max_fps=self.config.preview_fps)
         with panel.row():
             panel.button("Reset target", on_click=self._reset)
             self.show_preview = panel.toggle("Toggle to enable/disable :)", value=True)
@@ -86,10 +87,17 @@ class ClickTargetDemoPolicy(BasePolicy):
 
     def _preview_loop(self):
         while self._preview_running:
+            print("Preview loop running...")
             frame = self._latest_frame()
             if frame is not None and self.show_preview.value:
                 self.view.set_image(frame)
             time.sleep(1.0 / self.config.preview_fps)
+
+    # Runs for every click, also when the policy is not executing
+    def _set_target(self, click: ImageClick):
+        self.target = click
+        self.view.overlays = [point(click.x, click.y, color="lime", label="target")]
+        self.status.update(value=f"Target at ({click.x:.0f}, {click.y:.0f})", style="normal")
 
     def _reset(self):
         self.target = None
@@ -111,10 +119,7 @@ class ClickTargetDemoPolicy(BasePolicy):
     def perform_inference(self) -> dict[str, np.ndarray]:
         if self.target is None:
             self.status.update(value="Dynamic UI! Wow! From a policy extension :)", style="warning")
-            click = self.view.wait_for_click()
-            self.target = click
-            self.view.overlays = [point(click.x, click.y, color="lime", label="target")]
-            self.status.update(value=f"Target at ({click.x:.0f}, {click.y:.0f})", style="normal")
+            self._set_target(self.view.wait_for_click())  # on_click sets the same target
         return {
             key: np.zeros((self.config.n_action_steps, feature.shape[0]), dtype=np.float32)
             for key, feature in self.config.action_features.items()

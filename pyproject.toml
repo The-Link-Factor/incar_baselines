@@ -1,11 +1,14 @@
 
 [project]
 name = "incar_baselines"
-version = "1.0.8"
+version = "1.0.9"
 readme = "README.md"
 authors = [
     { name = "Jonne van Haastregt" },
     { name = "Michael C. Welle", email = "michael.c.welle@the-link.se" }
+]
+maintainers = [
+    { name = "The Link Factor AB", email = "skill-system@the-link.se" }
 ]
 license = "LicenseRef-LINK-Proprietary"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]

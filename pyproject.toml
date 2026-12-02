@@ -1,12 +1,13 @@
 
 [project]
 name = "incar_baselines"
-version = "1.0.7"
+version = "1.0.8"
 readme = "README.md"
 authors = [
-    { name = "Jonne van Haastregt", email = "jonne.vanhaastregt@incar-robotics.se" },
+    { name = "Jonne van Haastregt" },
+    { name = "Michael C. Welle", email = "michael.c.welle@the-link.se" }
 ]
-license = "LicenseRef-INCAR-Proprietary"
+license = "LicenseRef-LINK-Proprietary"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 dependencies = [
     "diffusers",

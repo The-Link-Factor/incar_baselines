@@ -1,5 +1,5 @@
 # Copyright 2024 Tony Z. Zhao and The HuggingFace Inc. team. All rights reserved.
-# Copyright 2026 INCAR Robotics AB
+# Copyright 2026 The Link Factor AB
 
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ As per Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (https
 
 The majority of changes from HuggingFace involve removing unused code, unifying naming, and adding helpful comments.
 
-The majority of changes from Incar Robotics AB involve adapting the policy to interface with the Incar framework.
+The majority of changes from The Link Factor AB involve adapting the policy to interface with the Incar framework.
 """
 
 from dataclasses import dataclass, field

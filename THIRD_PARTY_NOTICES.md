@@ -1,6 +1,6 @@
 # Third-Party Notices — incar_baselines
 
-incar_baselines is proprietary software of INCAR Robotics AB (see LICENSE). This file
+incar_baselines is proprietary software of The Link Factor AB (see LICENSE). This file
 lists third-party material that is included in, or derived into, the source
 distribution, followed by the dependencies the package declares.
 
@@ -18,10 +18,10 @@ Copyright 2024 The HuggingFace Inc. team. All rights reserved.
 Source: https://github.com/huggingface/lerobot
 
 - incar_baselines_ai/act.py — Action Chunking Transformer policy.
-  Also Copyright 2024 Tony Z. Zhao. Modified; also Copyright 2026 INCAR Robotics AB.
+  Also Copyright 2024 Tony Z. Zhao. Modified; also Copyright 2026 The Link Factor AB.
 - incar_baselines_ai/diffusion.py — Diffusion Policy.
   Also Copyright 2024 Columbia Artificial Intelligence, Robotics Lab.
-  Modified; also Copyright 2026 INCAR Robotics AB.
+  Modified; also Copyright 2026 The Link Factor AB.
 
 ## Apache License 2.0
 

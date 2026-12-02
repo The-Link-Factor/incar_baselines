@@ -1,6 +1,6 @@
 # Copyright 2024 Columbia Artificial Intelligence, Robotics Lab,
 # and The HuggingFace Inc. team. All rights reserved.
-# Copyright 2026 INCAR Robotics AB
+# Copyright 2026 The Link Factor AB
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,7 +16,7 @@
 
 """Diffusion Policy as per "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
 
-The majority of changes from Incar Robotics AB involve adapting the policy to interface with the Incar framework.
+The majority of changes from The Link Factor AB involve adapting the policy to interface with the Incar framework.
 """
 
 from collections import deque
